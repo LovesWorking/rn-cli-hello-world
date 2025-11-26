@@ -7,6 +7,8 @@ import {
   Alert,
 } from 'react-native';
 import Clipboard from '@react-native-clipboard/clipboard';
+import {FloatingDevTools} from '@react-buoy/core';
+import {SafeAreaProvider} from 'react-native-safe-area-context';
 
 function App() {
   const text = 'Hello World';
@@ -17,12 +19,15 @@ function App() {
   };
 
   return (
-    <View style={styles.container}>
-      <Text style={styles.text}>{text}</Text>
-      <TouchableOpacity style={styles.button} onPress={copyToClipboard}>
-        <Text style={styles.buttonText}>Copy</Text>
-      </TouchableOpacity>
-    </View>
+    <SafeAreaProvider>
+      <View style={styles.container}>
+        <Text style={styles.text}>{text}</Text>
+        <TouchableOpacity style={styles.button} onPress={copyToClipboard}>
+          <Text style={styles.buttonText}>Copy</Text>
+        </TouchableOpacity>
+        <FloatingDevTools environment="local" userRole="admin" />
+      </View>
+    </SafeAreaProvider>
   );
 }
 
